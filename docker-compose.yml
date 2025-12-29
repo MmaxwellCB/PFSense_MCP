@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  pfsense-monitor:
+    build: .
+    container_name: pfsense-monitor
+    restart: unless-stopped
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - monitoring
+    depends_on:
+      - pfsense-network
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import requests; requests.get('http://localhost:8080/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  monitoring:
+    driver: bridge
+
+# Optional: If you want to run multiple monitors for different pfSense instances
+# services:
+#   pfsense-monitor-site1:
+#     build: .
+#     container_name: pfsense-monitor-site1
+#     restart: unless-stopped
+#     volumes:
+#       - ./config-site1.json:/app/config.json:ro
+#       - ./logs-site1:/app/logs
+#     environment:
+#       - PYTHONUNBUFFERED=1
+#
+#   pfsense-monitor-site2:
+#     build: .
+#     container_name: pfsense-monitor-site2
+#     restart: unless-stopped
+#     volumes:
+#       - ./config-site2.json:/app/config.json:ro
+#       - ./logs-site2:/app/logs
+#     environment:
+#       - PYTHONUNBUFFERED=1

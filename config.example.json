@@ -1,0 +1,20 @@
+{
+  "pfsense": {
+    "host": "192.168.1.1",
+    "username": "admin",
+    "password": "your_pfsense_password",
+    "verify_ssl": false
+  },
+  "thresholds": {
+    "cpu_percent": 80,
+    "load_avg": 2.0
+  },
+  "gmail": {
+    "from_email": "your_email@gmail.com",
+    "to_email": "alert_recipient@gmail.com",
+    "app_password": "your_gmail_app_password"
+  },
+  "check_interval_seconds": 300,
+  "alert_cooldown_minutes": 30,
+  "log_level": "INFO"
+}
